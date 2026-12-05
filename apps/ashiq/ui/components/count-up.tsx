@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 
 type CountUpProps = {
-  /** A stat value like "40+" or "3"; values that don't start with a number are shown as they are. */
+  /** A stat value like "40+", "3.5+" or "3"; values that don't start with a number stay as they are. */
   value: string;
 };
 
@@ -19,9 +19,10 @@ export function CountUp({ value }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
   const isReducedMotion = useReducedMotion();
-  const match = /^(\d+)(.*)$/.exec(value);
-  const target = match ? Number(match[1]) : null;
-  const suffix = match?.[2] ?? "";
+  const match = /^(\d+)(?:\.(\d+))?(.*)$/.exec(value);
+  const target = match ? Number(`${match[1]}.${match[2] ?? "0"}`) : null;
+  const decimals = match?.[2]?.length ?? 0;
+  const suffix = match?.[3] ?? "";
 
   useEffect(() => {
     const element = ref.current;
@@ -31,11 +32,11 @@ export function CountUp({ value }: CountUpProps) {
       duration: countDuration,
       ease: easeOutSoft,
       onUpdate: (current) => {
-        element.textContent = `${Math.round(current)}${suffix}`;
+        element.textContent = `${current.toFixed(decimals)}${suffix}`;
       },
     });
     return () => controls.stop();
-  }, [isInView, isReducedMotion, target, suffix]);
+  }, [isInView, isReducedMotion, target, decimals, suffix]);
 
   return <span ref={ref}>{value}</span>;
 }
