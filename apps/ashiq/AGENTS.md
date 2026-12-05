@@ -25,7 +25,7 @@ Rules for this app only. The rules for both apps, including the architecture, ar
 ## Design
 
 - Ashiq decides the look. Don't invent a visual style for a new page; follow the existing pages, and ask him if something isn't covered.
-- The site shows a Flutter developer moving into AI engineering. His projects and what he built are the star; the motion and polish show developer craft without getting in the way.
+- The site shows a mobile-first full-stack engineer: Flutter and React Native apps, and the Laravel and FastAPI backends behind them. His projects and what he built are the star; the motion and polish show developer craft without getting in the way.
 
 ## Images
 

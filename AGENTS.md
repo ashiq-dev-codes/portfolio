@@ -7,7 +7,7 @@ Rules for any coding agent (Claude Code, Cursor, Codex, Copilot, ...) working in
 Two portfolio websites in one repo:
 
 - **[apps/sifna](apps/sifna)**: the graphic design portfolio of Fathima Sifna. She is a designer, not a developer, and edits her own projects in Sanity. **Built first.**
-- **[apps/ashiq](apps/ashiq)**: Ashiq's developer portfolio (Flutter developer moving into AI engineering). Its content lives in code.
+- **[apps/ashiq](apps/ashiq)**: Ashiq's developer portfolio (full-stack engineer, mobile-first: Flutter, React Native, Laravel and FastAPI). Its content lives in code.
 
 Ashiq is the only developer, and he is learning Next.js with this repo. Explain what you change and why, using Flutter comparisons where they help. When he asks for a review, review; don't rewrite his code.
 

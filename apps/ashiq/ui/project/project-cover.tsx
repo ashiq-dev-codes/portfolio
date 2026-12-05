@@ -31,7 +31,7 @@ function CoverArt({ project }: { project: Project }) {
     case "package":
       return <TerminalArt lines={[`$ flutter pub add ${project.title}`, `+ ${project.title} added`]} />;
     case "backend":
-      return <TerminalArt lines={["GET /api  200 OK", "indexed · cached"]} />;
+      return <TerminalArt lines={["GET /api  200 OK", project.stack.slice(0, 2).join(" · ")]} />;
   }
 }
 
